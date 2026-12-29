@@ -1,0 +1,49 @@
+.diary {
+  display: grid;
+  height: calc(100dvh - var(--nav-h) - 86px);
+  min-height: 340px;
+  background: var(--surface-solid);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+.diary-view { position: relative; isolation: isolate; }
+.diary-map { height: 100%; background: var(--surface-2); }
+.diary-reset.icon-btn { position: absolute; bottom: 24px; right: 12px; z-index: 1001; background: var(--surface-solid); }
+.diary-grip { height: 28px; cursor: ns-resize; touch-action: none; display: grid; place-items: center; }
+.diary-grip::before { content: ""; width: 42px; height: 5px; border-radius: 4px; background: var(--muted); opacity: .5; }
+.diary-sheet { overflow: auto; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+.diary-back { display: flex; align-items: center; gap: 6px; font-weight: 600; padding: 6px 0 14px; }
+.diary-key-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 8px 0 16px; }
+.diary-key { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); }
+.diary-key i { width: 14px; height: 5px; border-radius: 2px; }
+.diary-palettes { display: inline-flex; align-items: center; gap: 8px; }
+.diary-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  padding: 2px;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.diary-swatch i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.diary-swatch.is-active { box-shadow: 0 0 0 1.5px var(--surface-solid), 0 0 0 3px var(--ink); transform: scale(1.08); }
+.city-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.city-grid .card { display: grid; padding: 16px; gap: 6px; text-align: left; background: var(--surface-2); }
+.city-grid strong { font-size: 20px; }
+.city-grid small { color: var(--muted); font-size: 11px; }
+.city-grid span { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 420px) {
+  .city-grid .card { padding: 14px 12px; }
+  .city-grid span { font-size: 11.5px; }
+}
+@media (max-width: 780px) {
+  .page.page--detail:has(.diary) { padding: 0; }
+  .diary { height: calc(100dvh - 48px - env(safe-area-inset-top)); border-radius: 0; }
+}

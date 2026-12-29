@@ -1,0 +1,94 @@
+/* TrackMap — Dual-Theme Map Container */
+
+.track-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.track-map-wrap {
+  position: relative;
+  height: var(--map-h, 280px);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-subtle);
+  background: var(--track-bg);
+  isolation: isolate;
+}
+
+.track-map-wrap > .track-map,
+.track-map-wrap > .track-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.track-overlay-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.track-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.track-legend-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.track-legend-title svg {
+  color: var(--c-run);
+}
+
+.track-legend-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.track-legend-bound {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.track-legend-bar {
+  width: 96px;
+  height: 7px;
+  border-radius: var(--r-pill);
+}
+
+.detail-track .track-map-wrap {
+  border: none;
+  border-radius: var(--r-card);
+}
+.detail-track .track-legend { padding: 0 4px; }

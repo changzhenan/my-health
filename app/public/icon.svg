@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <radialGradient id="mh_bg" cx="50%" cy="22%" r="86%">
+      <stop offset="0%" stop-color="#1E1F25"/>
+      <stop offset="55%" stop-color="#0E0E11"/>
+      <stop offset="100%" stop-color="#060608"/>
+    </radialGradient>
+    <linearGradient id="mh_train" x1="150" y1="368" x2="320" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3B30"/>
+      <stop offset="58%" stop-color="#FF5A36"/>
+      <stop offset="100%" stop-color="#FF9F0A"/>
+    </linearGradient>
+    <linearGradient id="mh_recover" x1="312" y1="368" x2="368" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="60%" stop-color="#30D158"/>
+      <stop offset="100%" stop-color="#64D2FF"/>
+    </linearGradient>
+    <filter id="mh_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.45 0" result="soft"/>
+      <feMerge>
+        <feMergeNode in="soft"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="mh_clip">
+      <rect width="512" height="512" rx="115"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#mh_clip)">
+    <rect x="0" y="0" width="512" height="512" fill="url(#mh_bg)"/>
+    <circle cx="190" cy="280" r="150" fill="#FF5A36" opacity="0.10"/>
+    <circle cx="330" cy="220" r="140" fill="#30D158" opacity="0.09"/>
+    <circle cx="256" cy="256" r="188" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2.5" stroke-dasharray="2.5 17.19"/>
+    <g filter="url(#mh_glow)">
+      <path d="M202 152 L162 360" stroke="url(#mh_train)" stroke-width="48" stroke-linecap="round"/>
+      <path d="M180 266 L332 244" stroke="url(#mh_train)" stroke-width="42" stroke-linecap="round"/>
+    </g>
+    <path d="M350 152 L310 360" stroke="url(#mh_recover)" stroke-width="48" stroke-linecap="round" opacity="0.96"/>
+    <circle cx="326" cy="245" r="22" fill="#FFFFFF" opacity="0.14"/>
+  </g>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="113.5" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="3"/>
+</svg>

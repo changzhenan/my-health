@@ -1,0 +1,172 @@
+/* My Health — Editorial Precision Instrument Design Tokens (Obsidian Dark & Magazine Light) */
+
+:root {
+  /* Native Apple Typography */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", "PingFang SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Continuous Concentric Corner Radii */
+  --r-2xl: 24px;
+  --r-card: 22px;
+  --r-xl: 22px;
+  --r-lg: 14px;
+  --r-inner: 12px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --r-pill: 999px;
+
+  /* Unified 3-Tier Control Scale */
+  --ctrl-compact: 30px;
+  --ctrl-std: 36px;
+
+  /* Layout (Widescreen Editorial Breathing Room) */
+  --container: 1320px;
+  --gutter: 24px;
+  --nav-h: 58px;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur: 220ms;
+
+  /* Restrained 2-Accent System */
+  --c-train: #ff5a36;
+  --c-recover: #30d158;
+}
+
+/* ---------------- Dark Theme (Obsidian Precision Instrument) ---------------- */
+:root,
+:root[data-theme="dark"] {
+  --bg: #0a0a0e;
+  --bg-glow:
+    radial-gradient(ellipse 80% 42% at 50% -12%, rgba(255, 90, 54, 0.08), transparent 65%),
+    radial-gradient(ellipse 60% 35% at 85% 0%, rgba(48, 209, 88, 0.055), transparent 60%);
+  --bg-elevated: #111116;
+  --surface: linear-gradient(180deg, rgba(31, 31, 37, 0.94) 0%, rgba(21, 21, 26, 0.97) 100%);
+  --surface-solid: #18181e;
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --surface-3: rgba(255, 255, 255, 0.095);
+  --surface-hover: linear-gradient(180deg, rgba(39, 39, 47, 0.96) 0%, rgba(26, 26, 32, 0.98) 100%);
+  --surface-hover-solid: #212128;
+  --glass: rgba(10, 10, 14, 0.8);
+  --glass-strong: rgba(22, 22, 28, 0.92);
+
+  --border-card: rgba(255, 255, 255, 0.095);
+  --border-card-hover: rgba(255, 255, 255, 0.17);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+
+  --line: rgba(255, 255, 255, 0.095);
+  --line-subtle: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --hairline: rgba(255, 255, 255, 0.09);
+
+  --ink: #f5f5f7;
+  --ink-2: rgba(245, 245, 247, 0.76);
+  --muted: #93939a;
+  --muted-2: rgba(147, 147, 154, 0.58);
+
+  /* Semantic Accents — Strictly Constrained */
+  --c-move: #ff5a36;
+  --c-run: #ff5a36;
+  --c-green: #30d158;
+  --c-heart: #ff5a36;
+  --c-sleep: #30d158;
+  --c-hrv: #30d158;
+  --c-energy: #f5f5f7;
+  --c-amber: #ff9f0a;
+  --c-purple: #8e8e93;
+  --c-body: #30d158;
+
+  --accent: #ff5a36;
+  --accent-soft: rgba(255, 90, 54, 0.14);
+  --accent-line: rgba(255, 90, 54, 0.34);
+  --focus-ring: rgba(255, 90, 54, 0.62);
+  --link-ink: rgba(245, 245, 247, 0.88);
+  --link-hover: #ff7a5c;
+
+  --ok-bg: rgba(48, 209, 88, 0.14);
+  --ok-ink: #30d158;
+  --warn-bg: rgba(255, 159, 10, 0.14);
+  --warn-ink: #ffb340;
+  --alert-bg: rgba(255, 90, 54, 0.15);
+  --alert-ink: #ff6947;
+  --neutral-bg: rgba(255, 255, 255, 0.08);
+  --neutral-ink: #a1a1a6;
+
+  --shadow-card: 0 0 0 0.5px rgba(255, 255, 255, 0.04), 0 2px 4px rgba(0, 0, 0, 0.48), 0 14px 34px -12px rgba(0, 0, 0, 0.72);
+  --shadow-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.07), 0 4px 10px rgba(0, 0, 0, 0.54), 0 18px 42px -12px rgba(0, 0, 0, 0.8);
+  --shadow-popover: 0 24px 56px rgba(0, 0, 0, 0.76), 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  --track-bg: #111116;
+  --track-dot: rgba(255, 255, 255, 0.11);
+  --shimmer-base: rgba(255, 255, 255, 0.055);
+  --shimmer-hi: rgba(255, 255, 255, 0.125);
+}
+
+/* ---------------- Light Theme (Minimal Monochrome Magazine) ---------------- */
+:root[data-theme="light"] {
+  --bg: #f3f4f6;
+  --bg-glow: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(255, 90, 54, 0.04), transparent 65%);
+  --bg-elevated: #e9ebef;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: rgba(15, 23, 42, 0.04);
+  --surface-3: rgba(15, 23, 42, 0.08);
+  --surface-hover: #fcfcfd;
+  --surface-hover-solid: #f8f9fb;
+  --glass: rgba(243, 244, 246, 0.82);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+
+  --border-card: rgba(0, 0, 0, 0.055);
+  --border-card-hover: rgba(0, 0, 0, 0.12);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --line: rgba(0, 0, 0, 0.075);
+  --line-subtle: rgba(0, 0, 0, 0.055);
+  --line-strong: rgba(0, 0, 0, 0.14);
+  --hairline: rgba(15, 23, 42, 0.09);
+
+  --ink: #111114;
+  --ink-2: rgba(17, 17, 20, 0.72);
+  --muted: #71717a;
+  --muted-2: rgba(113, 113, 122, 0.56);
+
+  /* Semantic Accents — Strictly Constrained */
+  --c-move: #ff5a36;
+  --c-run: #ff5a36;
+  --c-green: #24b841;
+  --c-heart: #ff5a36;
+  --c-sleep: #24b841;
+  --c-hrv: #24b841;
+  --c-energy: #111114;
+  --c-amber: #d97706;
+  --c-purple: #71717a;
+  --c-body: #24b841;
+
+  --accent: #ff5a36;
+  --accent-soft: rgba(255, 90, 54, 0.1);
+  --accent-line: rgba(255, 90, 54, 0.26);
+  --focus-ring: rgba(255, 90, 54, 0.52);
+  --link-ink: rgba(17, 17, 20, 0.84);
+  --link-hover: #e54826;
+
+  --ok-bg: rgba(48, 209, 88, 0.12);
+  --ok-ink: #178a2e;
+  --warn-bg: rgba(255, 159, 10, 0.12);
+  --warn-ink: #b25c00;
+  --alert-bg: rgba(255, 90, 54, 0.12);
+  --alert-ink: #d9381e;
+  --neutral-bg: rgba(15, 23, 42, 0.055);
+  --neutral-ink: #52525b;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.06), 0 14px 32px -12px rgba(15, 23, 42, 0.12);
+  --shadow-popover: 0 18px 44px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+
+  --track-bg: #f3f4f6;
+  --track-dot: rgba(0, 0, 0, 0.08);
+  --shimmer-base: rgba(15, 23, 42, 0.05);
+  --shimmer-hi: rgba(15, 23, 42, 0.1);
+}

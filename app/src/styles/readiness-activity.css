@@ -1,0 +1,690 @@
+/* ---------------- Hero Readiness Gauge + Vitals Baseline ---------------- */
+
+.readiness-hero {
+  display: grid;
+  grid-template-columns: 192px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.gauge-wrap {
+  position: relative;
+  width: 192px;
+  height: 192px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+
+.gauge-svg {
+  width: 192px;
+  height: 192px;
+  overflow: visible;
+}
+
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.gauge-score {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-label {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.readiness-advice {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* 7-Day Activity Ring Strip */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 0.5px solid var(--hairline);
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px;
+}
+
+.week-day.is-latest .week-day__name {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.week-day__name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.week-day__ring {
+  width: 34px;
+  height: 34px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.week-day__num {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.week-day__meta {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Vitals Baseline Track — Hairline Separated, ZERO nested gray boxes */
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+
+.vitals-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.vital-row {
+  padding: 14px 0;
+  border-top: 0.5px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.vitals-grid .vital-row:nth-child(-n + 2) {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.vital-row__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vital-row__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.vital-row__val {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.vital-row__unit {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: 0.52;
+}
+
+.vital-track {
+  position: relative;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  overflow: visible;
+}
+
+.vital-track__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--r-pill);
+  opacity: 0.28;
+}
+
+.vital-track__dot {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--surface-solid);
+}
+
+.vital-row__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ---------------- Workout Feed Rows & Cards (Apple Fitness Style) ---------------- */
+
+.workout-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.workout-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.4fr) repeat(4, minmax(64px, auto)) 22px;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 20px;
+  border-top: 1px solid var(--line-subtle);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+  text-align: left;
+  width: 100%;
+}
+
+.workout-row:first-child {
+  border-top: 0;
+}
+
+.workout-row:hover {
+  background: var(--surface-hover);
+}
+
+.sport-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-inner);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--highlight-top);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.workout-row__info {
+  min-width: 0;
+}
+
+.workout-row__title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workout-row__meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.workout-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.workout-stat__val {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.workout-stat__lbl {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* ---------------- Activity Detail — Suunto / COROS / Apple ---------------- */
+
+.load-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.detail-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-bar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.detail-bar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-bar__identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.detail-bar__title {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.detail-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 0.5px solid var(--hairline);
+}
+
+.detail-stat-box {
+  padding: 15px 0;
+  border-bottom: 0.5px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.detail-stat-box:nth-child(odd) {
+  padding-right: 16px;
+  border-right: 0.5px solid var(--hairline);
+}
+
+.detail-stat-box:nth-child(even) {
+  padding-left: 16px;
+}
+
+.detail-stat-box:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
+
+.detail-stat-box:last-child,
+.detail-stat-box:nth-last-child(2):nth-child(odd) {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.detail-stat-box__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.detail-stat-box__val {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.detail-stat-box__unit {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: 0.55;
+  margin-left: 3px;
+}
+
+.detail-stat-box__sub {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.detail-charts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detail-chart-item {
+  padding-top: 14px;
+  border-top: 0.5px solid var(--hairline);
+}
+
+.detail-chart-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.detail-chart-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+/* Heart Rate Zone Bars */
+.zones-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zone-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zone-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.zone-row__track {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.zone-row__fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+}
+
+/* ---------------- Grouped List & Key-Value Grid (Zero Gray Boxes) ---------------- */
+
+.kv-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 20px;
+}
+
+.kv-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kv-item {
+  padding: 13px 0;
+  border-top: 0.5px solid var(--hairline);
+}
+
+.kv-item dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.kv-item dd {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.note-box {
+  padding: 13px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ---------------- Filter Chips & Search ---------------- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--ctrl-std);
+  min-width: 240px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-card);
+  background: var(--surface);
+  box-shadow: var(--highlight-top);
+  color: var(--muted);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.search-box:focus-within {
+  border-color: var(--border-card-hover);
+  color: var(--ink);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--ctrl-compact);
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-card);
+  background: var(--surface);
+  box-shadow: var(--highlight-top);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.chip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.chip__count {
+  font-size: 11px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- Data Explorer Table (Clean Apple Style) ---------------- */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-subtle);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.data-table th.is-num,
+.data-table td.is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-height: 480px;
+  overflow: auto;
+}
+
+/* ---------------- States & Footer & Mobile Tabbar ---------------- */
+
+.empty {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.loading-screen,
+.error-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+.loader {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid var(--line-strong);
+  border-top-color: var(--c-move);
+  animation: spin 750ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 850ms linear infinite;
+}
+
+.footer {
+  max-width: var(--container);
+  width: 100%;
+  margin: auto auto 0;
+  padding: 18px var(--gutter) 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line-subtle);
+}
+
+.footer__link {
+  color: var(--link-ink);
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer__link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
